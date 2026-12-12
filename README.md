@@ -1,8 +1,18 @@
 # EletriLab
 
+![versão](https://img.shields.io/badge/vers%C3%A3o-1.2.0-f4d354) ![CI](https://github.com/allyxzs/eletrilab/actions/workflows/ci.yml/badge.svg) ![testes](https://img.shields.io/badge/testes-18_passando-69dcba) ![dependências](https://img.shields.io/badge/depend%C3%AAncias-0-60aaff) ![idioma](https://img.shields.io/badge/idioma-pt--BR-8e44ad)
+
 **Laboratório Inteligente de Eletricidade** — uma bancada interativa para aprender como tensão, corrente, resistência e potência se relacionam.
 
-Versão **1.1**. Interface em português, com fundo grafite, azul elétrico e amarelo, adaptada a celular e computador.
+▶️ **Usar agora:** https://allyxzs.github.io/eletrilab/
+
+Versão **1.2**. Interface em português, com fundo grafite, azul elétrico e amarelo, adaptada a celular e computador.
+
+![Demonstração do EletriLab](assets/demo.gif)
+
+| Bancada em paralelo | Código de cores | Histórico importado |
+| --- | --- | --- |
+| ![Laboratório com seis resistores em paralelo](assets/print-laboratorio.png) | ![Calculadora de código de cores](assets/print-cores.png) | ![Histórico de cálculos](assets/print-historico.png) |
 
 ## Funcionalidades
 
@@ -12,10 +22,10 @@ Versão **1.1**. Interface em português, com fundo grafite, azul elétrico e am
 - **Gráfico interativo:** explore a relação entre tensão e corrente mantendo a resistência constante.
 - **Lei de Ohm:** seis combinações de duas grandezas conhecidas, incluindo potência; conversão de prefixos antes do cálculo.
 - **Potência e energia:** consumo em kWh e estimativa de custo pela tarifa informada.
-- **Unidades e fórmulas:** definições, exemplos resolvidos, leitura de diagramas e conversão de prefixos de pico a giga.
+- **Unidades e fórmulas:** definições, exemplos resolvidos, leitura de diagramas, conversão de prefixos de pico a giga e **calculadora de código de cores de resistor** (4 ou 5 faixas, tolerância, faixa esperada e valor comercial E12 mais próximo).
 - **Aprendizagem:** exercícios numéricos gerados automaticamente e questionários conceituais com correção explicada.
 - **Evolução:** 10 XP por acerto, três níveis, total de respostas e aproveitamento.
-- **Histórico:** até 100 cálculos salvos manualmente, com data e exportação JSON.
+- **Histórico:** até 100 cálculos salvos manualmente, com data, exportação e **importação JSON** (mescla sem duplicar, ordena por data e recusa arquivo de outro app).
 - **Acessibilidade:** controles com rótulos, navegação por teclado, foco visível, descrição dos diagramas e respeito à preferência de movimento reduzido.
 
 ## Executar localmente
@@ -71,13 +81,13 @@ npm test
 npm run check
 ```
 
-Os 14 testes cobrem página autocontida, rotas, compatibilidade com dados antigos, recuperação de dados inválidos e os seis pares da Lei de Ohm, série, paralelo, misto, conservação de potência, leis de tensão/corrente, consumo, conversões e entradas inválidas. Consulte `VALIDACAO.md` para o escopo da conferência desta versão.
+Os 18 testes cobrem página autocontida, rotas, compatibilidade com dados antigos, recuperação de dados inválidos e os seis pares da Lei de Ohm, série, paralelo, misto, conservação de potência, leis de tensão/corrente, consumo, conversões, código de cores, importação de histórico e entradas inválidas. Consulte `VALIDACAO.md` para o escopo da conferência desta versão.
 
 ## Dados e privacidade
 
 A atualização mantém a chave e o formato dos dados da versão anterior. Quando há dados inválidos, a primeira gravação tenta preservar o texto original em uma chave `eletrilab.v1.recovery.<instante>` antes de salvar a sessão recuperada.
 
-O estado da bancada, o histórico e o progresso são armazenados em `localStorage`, na chave `eletrilab.v1`. Não há cadastro, telemetria ou envio de dados a servidores. O histórico exportado é uma cópia para consulta; a versão 1.1 não importa arquivos.
+O estado da bancada, o histórico e o progresso são armazenados em `localStorage`, na chave `eletrilab.v1`. Não há cadastro, telemetria ou envio de dados a servidores. O histórico exportado pode ser importado de volta (inclusive em outro navegador): registros repetidos não duplicam e o limite de 100 mais recentes é mantido.
 
 O navegador, perfil e endereço de acesso determinam o armazenamento. Limpar os dados do site remove os registros. Quando o armazenamento está bloqueado, a aplicação continua durante a sessão e exibe a limitação no cabeçalho. O desafio em andamento não é persistido; o total de respostas e os XP são.
 
@@ -95,4 +105,4 @@ O navegador, perfil e endereço de acesso determinam o armazenamento. Limpar os 
 
 ## Possíveis próximos módulos
 
-Editor livre por nós, mais componentes, análise de circuitos CA, trilhas de estudo por dificuldade e importação de experimentos. Esses módulos não estão incluídos nesta versão.
+Editor livre por nós, mais componentes, análise de circuitos CA e trilhas de estudo por dificuldade. Esses módulos não estão incluídos nesta versão.

@@ -15,5 +15,17 @@ function restore(raw,math){
  return {state,warnings};
 }
 function routeKey(hash){const key=String(hash||'').replace(/^#/,'');return ['laboratorio','ohm','energia','unidades','aprender','historico'].includes(key)?key:'laboratorio';}
-const api={defaults,restore,routeKey};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.EletriLabState=api;
+function importHistory(state,text){
+ let data;try{data=JSON.parse(text);}catch{throw new Error('O arquivo não é um JSON válido.');}
+ const list=Array.isArray(data)?data:data&&Array.isArray(data.history)?data.history:null;
+ if(!list)throw new Error('Formato não reconhecido. Importe um histórico exportado pelo EletriLab.');
+ if(!Array.isArray(data)&&data.app!==undefined&&data.app!=='EletriLab')throw new Error('Este arquivo não é um histórico do EletriLab.');
+ const clean=list.filter(h=>h&&typeof h.title==='string'&&typeof h.detail==='string'&&typeof h.date==='string'&&Number.isFinite(Date.parse(h.date))).map(h=>({title:h.title.slice(0,200),detail:h.detail.slice(0,4000),date:h.date}));
+ if(!clean.length)throw new Error('Nenhum registro válido encontrado no arquivo.');
+ const key=h=>h.title+'\n'+h.detail+'\n'+h.date, seen=new Set(state.history.map(key));let added=0;
+ for(const h of clean)if(!seen.has(key(h))){seen.add(key(h));state.history.push(h);added++;}
+ state.history.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));state.history=state.history.slice(0,100);
+ return {added,total:state.history.length,ignored:list.length-clean.length};
+}
+const api={defaults,restore,routeKey,importHistory};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.EletriLabState=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

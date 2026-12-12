@@ -41,3 +41,21 @@ test('entradas inválidas não produzem Infinity ou NaN',()=>{
  assert.throws(()=>E.energy(100,25,30,1));assert.throws(()=>E.energy(100,1,1.5,1));assert.throws(()=>E.energy(100,1,30,-1));assert.throws(()=>E.convert(1,'x',''));
  assert.throws(()=>E.ohm({V:1e308},{I:1e308}));assert.throws(()=>E.ohm({R:6},{R:3}));
 });
+test('código de cores: 4 e 5 faixas com tolerância',()=>{
+ const a=E.colorCode(['amarelo','violeta','vermelho','dourado']);
+ close(a.ohms,4700);close(a.tolerance,5);close(a.min,4465);close(a.max,4935);
+ const b=E.colorCode(['marrom','preto','preto','marrom','marrom']);
+ close(b.ohms,1000);close(b.tolerance,1);
+ const c=E.colorCode(['vermelho','vermelho','marrom','prata']);
+ close(c.ohms,220);close(c.tolerance,10);
+ const d=E.colorCode(['marrom','preto','dourado','nenhuma']);
+ close(d.ohms,1);close(d.tolerance,20);
+ assert.throws(()=>E.colorCode(['preto','preto','marrom','dourado']));
+ assert.throws(()=>E.colorCode(['amarelo','violeta','nenhuma','dourado']));
+ assert.throws(()=>E.colorCode(['amarelo','violeta','vermelho','laranja']));
+ assert.throws(()=>E.colorCode(['amarelo','violeta','vermelho']));
+});
+test('valor comercial E12 mais próximo',()=>{
+ close(E.nearestE12(4700),4700);close(E.nearestE12(5000),4700);close(E.nearestE12(1000),1000);
+ close(E.nearestE12(999),1000);close(E.nearestE12(0.47),0.47);assert.throws(()=>E.nearestE12(0));
+});

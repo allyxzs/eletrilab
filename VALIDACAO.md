@@ -1,20 +1,17 @@
-# Validação — EletriLab 1.1
+# Validação — EletriLab 1.2
 
-## Diagnóstico
+## Diagnóstico (1.2)
 
-Na inspeção do repositório publicado, `app.js`, `core.js` e `icon.svg` estavam na raiz. O HTML da versão 1.0 procurava os arquivos em `js/` e `assets/`. Essa divergência explica a interface externa carregada, mas os módulos e o ícone ausentes.
+Medição headless da 1.1 encontrou três defeitos: erro tardio de JavaScript derrubava o app inteiro para a tela de falha de inicialização; valor inválido digitado na bancada era descartado em silêncio ao alternar a chave; e trocar o par de grandezas na Lei de Ohm apagava os valores digitados. Os três foram corrigidos e cobertos pela verificação abaixo. (O diagnóstico da 1.1, sobre caminhos de arquivos divergentes, segue no histórico do CHANGELOG.)
 
 ## Testes automatizados
 
-14 testes aprovados com `npm test`: oito testes matemáticos existentes e seis novos testes de recuperação, compatibilidade do histórico, rotas e integridade do HTML autocontido. Scripts passaram pela verificação de sintaxe; o HTML gerado corresponde aos arquivos-fonte.
+18 testes aprovados com `npm test`: os 14 anteriores mais código de cores (4/5 faixas e recusas), valor E12 e importação de histórico (mescla sem duplicar e recusas). Scripts passaram pela verificação de sintaxe; o HTML gerado corresponde aos arquivos-fonte.
 
 ## Conferência no navegador
 
-- Acesso direto a `#historico`, com registros da versão anterior e pontuação mantidos.
-- Navegação pelos seis módulos, com os títulos e conteúdos carregados.
-- Recarregamento do histórico sem tela vazia.
-- Inspeção visual: ícone e versão 1.1 presentes.
+- Verificação headless automatizada (30 checks, Chrome headless): série/paralelo/misto conferidos contra cálculo manual, erro tardio sem derrubar o app, rascunho inválido preservado, Lei de Ohm lembrando valores, código de cores 4,7 kΩ ±5% e 1 kΩ ±1%, importação de histórico com dedupe e recusa de arquivo inválido, persistência após recarregar e zero overflow a 390 px nos seis módulos.
 
 ## Limites
 
-Conferência realizada em Chrome de desktop com a versão local. Esta entrega não altera o repositório remoto nem a publicação existente. Não houve nova validação em Firefox, Safari ou aparelhos físicos. A recuperação de dados inválidos foi coberta por testes automatizados, não por manipulação do armazenamento do usuário no navegador.
+Conferência headless local; a publicação no GitHub Pages e o CI são conferidos na etapa de publicação. Sem validação em Firefox, Safari ou aparelhos físicos. A importação foi exercitada com arquivo gerado no formato de exportação, não com um backup real de usuário.

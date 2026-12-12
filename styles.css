@@ -3,3 +3,5 @@
 @media(max-width:650px){.lab-layout>div{display:contents}.lab-layout>.controls{grid-row:2}.panel-head h2{font-size:1rem}.panel-head button{font-size:.75rem;padding:8px 10px}.stats .stat{min-width:0}.stats .stat strong{overflow-wrap:anywhere}}
 
 .brand-icon{flex-shrink:0}
+
+.band-swatch{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-right:8px}
